@@ -1,0 +1,149 @@
+/* --- RESET --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+/* labels only in code */
+.code-label{ display:none; }
+
+/* outer frame */
+.main-total{
+  min-height: 100vh;
+  padding: 18px;
+  border: 3px solid #7b1b1b;  /* maroon frame */
+  
+}
+
+/* layout row */
+.layout{
+  height: calc(100vh - 36px);
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* colors */
+:root{
+  --blue:   #1f4ed8;
+  --pink:   #ff3ea8;
+  --cyan:   #00a9ff;
+  --green:  #00a651;
+  --orange: #ff9800;
+  --purple: #7e57c2;
+  --red:    #ff4b2b;
+}
+
+/* transparent interior + black delimiter */
+
+.formacio,
+.section-col,
+.formacio-header,
+.formacio-llistat,
+.col-card{
+  background: transparent;
+  
+}
+
+/* --- BIG PINK COLUMN (FORMACIÓ) --- */
+.formacio{
+  flex: 0 0 33%;
+  border: 3px solid var(--pink);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+
+/* header box inside */
+.formacio-header{
+  border: 3px solid var(--pink);
+  padding: 14px;
+  text-align: center;
+}
+
+.formacio-header h2{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* list box inside */
+.formacio-llistat{
+  margin-top: 16px;
+  border: 3px solid var(--pink);
+  padding: 18px 18px 18px 26px;
+  flex: 1;
+}
+
+.formacio-llistat ul{
+  margin: 0;
+  padding-left: 18px;
+}
+
+.formacio-llistat li{
+  margin-bottom: 26px;
+  line-height: 1.35;
+  font-size: 16px;
+}
+
+/* bottom label "SECTION: FORMACIÓ" visible in sketch => hidden here (only code).
+   If you WANT it visible later, we can add a visible title. */
+
+/* --- RIGHT THIN COLUMNS (ONLY BOTTOM BOX, NO TOP BOX) --- */
+.section-col{
+  flex: 1 1 0;
+  min-width: 90px;
+  border: 3px solid #000; /* overwritten per section */
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* keep bottom aligned */
+}
+
+.col-bottom{
+  display: grid;
+  place-items: center;
+  padding-bottom: 6px;
+}
+
+.col-card{
+  width: 72%;
+  min-height: 160px;
+  border: 3px solid currentColor;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+.vertical-text{
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+}
+
+/* section colors */
+.experiencia{ color: var(--cyan); border-color: var(--cyan); }
+.conocimientos{ color: var(--green); border-color: var(--green); }
+.reconocimientos{ color: var(--orange); border-color: var(--orange); }
+.idiomas{ color: var(--purple); border-color: var(--purple); }
+.contacto{ color: var(--red); border-color: var(--red); }
+.about{ color: var(--blue); border-color: var(--blue); }
+
+@media (max-width: 1100px){
+  .layout{ gap: 12px; }
+  .formacio{ flex-basis: 40%; }
+  .section-col{ min-width: 74px; }
+  .vertical-text{ font-size: 14px; }
+}
